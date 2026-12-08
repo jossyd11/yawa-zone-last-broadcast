@@ -1,0 +1,76 @@
+{
+  "style": "Stylized game-ready asset, chunky readable silhouette, hand-painted look, weathered matte metal and cloth, muted slate and rust palette with teal glowing details and small orange warning lights, single object, no ground, no base, no text, no logos",
+  "model": {
+    "ai_model": "meshy-t2.5",
+    "texture_model": "meshy-7",
+    "enable_pbr": true
+  },
+  "assets": [
+    {
+      "id": "husk",
+      "kind": "enemy",
+      "height": 1.9,
+      "polycount": 7000,
+      "lod1Ratio": 0.35,
+      "pose": "a-pose",
+      "prompt": "Static Husk: a gaunt humanoid scavenger fused with dead broadcast equipment, hunched shoulders, long dangling arms wrapped in torn cable and bent antenna rods, a cracked television-glass face with a faint red glow, tattered rags, bare feet"
+    },
+    {
+      "id": "drone",
+      "kind": "enemy",
+      "height": 1.1,
+      "polycount": 5000,
+      "lod1Ratio": 0.35,
+      "prompt": "Relay Drone: a hovering signal relay robot, round armoured core with a single red sensor eye, a thin glowing teal ring around its body, a folded satellite dish on top, short stubby thruster pods, dented and sooty panels"
+    },
+    {
+      "id": "howler",
+      "kind": "enemy",
+      "height": 3.6,
+      "polycount": 12000,
+      "lod1Ratio": 0.3,
+      "pose": "a-pose",
+      "prompt": "Howler: a hulking brute with a huge rusted loudspeaker horn for a head and a gaping glowing pink mouth, two curved bone horns, massive slab shoulders, thick arms dragging cable, chest plated with scavenged road signs, heavy stance"
+    },
+    {
+      "id": "tower",
+      "kind": "landmark",
+      "height": 40,
+      "polycount": 12000,
+      "lod1Ratio": 0.3,
+      "prompt": "A tall ruined radio broadcast tower, lattice steel mast with several satellite dishes and sagging antenna arrays, a concrete transmitter building at the base, a red beacon light at the top, rust and collapsed sections"
+    },
+    {
+      "id": "watertower",
+      "kind": "landmark",
+      "height": 16,
+      "polycount": 8000,
+      "lod1Ratio": 0.3,
+      "prompt": "A rusted elevated water tower, round steel tank on tall cross-braced legs, a ladder on one side, patched holes, hanging pipes and a faint teal glow leaking from a seam"
+    },
+    {
+      "id": "gantry",
+      "kind": "landmark",
+      "height": 10,
+      "polycount": 6000,
+      "lod1Ratio": 0.3,
+      "prompt": "A railway signal gantry bridge, wide steel truss spanning over tracks, several broken signal lights and a dead display board, cables hanging down, corroded and tilted slightly"
+    },
+    {
+      "id": "crate",
+      "kind": "prop",
+      "height": 0.9,
+      "polycount": 1500,
+      "lod1Ratio": 0.5,
+      "prompt": "A battered military supply crate, dented olive metal box with corner reinforcements, a latch, faded stencil marks without readable text, a faint teal glowing handle strip"
+    },
+    {
+      "id": "vault",
+      "kind": "prop",
+      "height": 1.6,
+      "polycount": 3000,
+      "lod1Ratio": 0.4,
+      "prompt": "A heavy armoured vault safe, thick dark steel casing with golden seams and a round combination wheel, glowing gold lines, rivets and scorch marks"
+    }
+  ]
+}

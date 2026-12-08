@@ -4,11 +4,18 @@ import { WORLD_HALF } from '../core/worldConsts';
 import { hasFreq } from '../core/frequencies';
 import type { RaidSim } from '../core/sim';
 import { WeatherFx } from './weather';
+import { models, type LoadedModel } from './models';
 
 /** The static district (terrain, buildings, crates) plus rift, vault, water, sky and weather. */
 export class WorldView {
   readonly root = new THREE.Group();
-  private readonly crateMesh: THREE.InstancedMesh;
+  private crateMesh: THREE.InstancedMesh;
+  private readonly boxCrates: THREE.InstancedMesh;
+  private crateModel: LoadedModel | null = null;
+  private readonly standIns = new Map<string, THREE.Object3D[]>();
+  private sim: RaidSim | null = null;
+  private vaultModel: THREE.Object3D | null = null;
+  private unsubscribe: () => void = () => {};
   private readonly crateIdx: number[] = [];
   private readonly water: THREE.Mesh;
   private readonly rift: THREE.Group;
@@ -47,9 +54,10 @@ export class WorldView {
     // crates
     const crateGeo = new THREE.BoxGeometry(1, 1, 1);
     const crateMat = new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0.2 });
-    this.crateMesh = new THREE.InstancedMesh(crateGeo, crateMat, 80);
-    this.crateMesh.frustumCulled = false;
-    this.root.add(this.crateMesh);
+    this.boxCrates = new THREE.InstancedMesh(crateGeo, crateMat, 80);
+    this.boxCrates.frustumCulled = false;
+    this.crateMesh = this.boxCrates;
+    this.root.add(this.boxCrates);
 
     // water
     this.water = new THREE.Mesh(
@@ -88,6 +96,7 @@ export class WorldView {
     this.root.add(this.beacon);
 
     scene.add(this.root, this.weather.rain, this.weather.dust);
+    this.unsubscribe = models.onLoad((m) => this.useModel(m));
   }
 
   private buildTerrain(): THREE.Mesh {
@@ -136,16 +145,25 @@ export class WorldView {
       mesh.frustumCulled = false;
       return mesh;
     };
-    g.add(place([...BOXES]));
+    g.add(place(BOXES.filter((b) => b.kind !== 'tower' && b.kind !== 'landmark')));
+    // the tower and landmarks are drawn as plain boxes until their Meshy model arrives
+    for (const b of BOXES.filter((x) => x.kind === 'tower' || x.kind === 'landmark')) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(b.hw * 2, b.h + 1.2, b.hd * 2), new THREE.MeshStandardMaterial({ color: b.kind === 'tower' ? 0x4a5160 : 0x5a4a3a, roughness: 0.9 }));
+      m.position.set(b.x, b.base + b.h / 2 - 0.6, b.z);
+      m.castShadow = true;
+      g.add(m);
+      this.standIns.set(b.model ?? '', [m]);
+    }
     // the tower mast and window strips give the skyline a shape
     const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.5, 14, 8), new THREE.MeshStandardMaterial({ color: 0x555b63, roughness: 0.6 }));
     mast.position.set(TOWER.x, heightAt(TOWER.x, TOWER.z) + TOWER.h + 7, TOWER.z);
     g.add(mast);
+    this.standIns.get('tower')?.push(mast);
     const strips = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.35, 1), new THREE.MeshBasicMaterial({ color: 0x3be3c0 }), BOXES.length);
     const m = new THREE.Matrix4();
     let n = 0;
     BOXES.forEach((b, i) => {
-      if (b.kind === 'cover' || i % 3 === 0) return;
+      if (b.kind === 'cover' || b.kind === 'tower' || b.kind === 'landmark' || i % 3 === 0) return;
       m.compose(new THREE.Vector3(b.x, b.base + Math.min(b.h - 1, 2.6), b.z), new THREE.Quaternion(), new THREE.Vector3(b.hw * 2 + 0.06, 1, b.hd * 2 + 0.06));
       strips.setMatrixAt(n++, m);
     });
@@ -160,6 +178,7 @@ export class WorldView {
 
   /** Called once per raid after the sim is built. */
   bind(sim: RaidSim): void {
+    this.sim = sim;
     this.crateIdx.length = 0;
     this.crateOpened = sim.crates.map(() => false);
     sim.crates.forEach((_c, i) => {
@@ -185,15 +204,72 @@ export class WorldView {
 
   private writeCrate(sim: RaidSim, i: number, opened: boolean): void {
     const c = sim.crates[i];
-    const s = c.vault ? 1.6 : c.tier === 2 ? 1.1 : 0.9;
-    const y = heightAt(c.x, c.z) + (opened ? 0.18 : s / 2);
-    this.m4.compose(new THREE.Vector3(c.x, y, c.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (i * 1.7) % 6.28), new THREE.Vector3(s, opened ? 0.35 : s, s));
+    const size = c.vault ? 1.6 : c.tier === 2 ? 1.1 : 0.9;
+    const rot = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (i * 1.7) % 6.28);
+    const ground = heightAt(c.x, c.z);
+    const cm = this.crateModel;
+    if (cm && cm.mesh && this.crateMesh !== this.boxCrates) {
+      // model instance: the raw mesh is fitted to the wanted height, then flattened when opened
+      const k = (size / cm.info.height) * cm.fit.scale;
+      const hide = c.vault && this.vaultModel !== null;
+      const sy = hide ? 0.0001 : opened ? k * 0.4 : k;
+      const m = new THREE.Matrix4().compose(new THREE.Vector3(c.x, ground, c.z), rot, new THREE.Vector3(k, sy, k));
+      m.multiply(new THREE.Matrix4().makeTranslation(cm.fit.offset.x, cm.fit.offset.y, cm.fit.offset.z));
+      this.crateMesh.setMatrixAt(i, m);
+      if (opened) this.col.setRGB(0.25, 0.25, 0.25);
+      else if (c.tier === 2) this.col.setRGB(0.7, 1, 0.95);
+      else this.col.setRGB(1, 1, 1);
+      this.crateMesh.setColorAt(i, this.col);
+      return;
+    }
+    const y = ground + (opened ? 0.18 : size / 2);
+    const flat = c.vault && this.vaultModel !== null ? 0.0001 : 1;
+    this.m4.compose(new THREE.Vector3(c.x, y, c.z), rot, new THREE.Vector3(size * flat, (opened ? 0.35 : size) * flat, size * flat));
     this.crateMesh.setMatrixAt(i, this.m4);
     if (opened) this.col.setRGB(0.08, 0.08, 0.08);
     else if (c.vault) this.col.setRGB(1, 0.78, 0.2);
     else if (c.tier === 2) this.col.setRGB(0.15, 0.7, 0.62);
     else this.col.setRGB(0.5, 0.36, 0.2);
     this.crateMesh.setColorAt(i, this.col);
+  }
+
+  /** A Meshy model arrived: swap it in for its stand-in. */
+  private useModel(m: LoadedModel): void {
+    if (m.id === 'crate' && m.mesh) {
+      const mesh = new THREE.InstancedMesh(m.mesh.geometry, m.mesh.material, 80);
+      mesh.frustumCulled = false;
+      mesh.castShadow = false;
+      this.boxCrates.visible = false;
+      this.root.add(mesh);
+      this.crateMesh = mesh;
+      this.crateModel = m;
+      this.refreshCrates();
+    } else if (m.id === 'vault') {
+      const v = m.root.clone(true);
+      v.position.set(VAULT_POS.x, heightAt(VAULT_POS.x, VAULT_POS.z), VAULT_POS.z);
+      v.scale.setScalar(1);
+      this.root.add(v);
+      this.vaultModel = v;
+      this.refreshCrates();
+    } else {
+      const stand = this.standIns.get(m.id);
+      if (!stand) return;
+      for (const o of stand) o.visible = false;
+      const box = BOXES.find((b) => b.model === m.id);
+      if (!box) return;
+      const inst = m.root.clone(true);
+      inst.position.set(box.x, box.base - 0.1, box.z);
+      this.root.add(inst);
+    }
+  }
+
+  private refreshCrates(): void {
+    const sim = this.sim;
+    if (!sim) return;
+    sim.crates.forEach((_c, i) => this.writeCrate(sim, i, !!this.crateOpened[i]));
+    this.crateMesh.count = sim.crates.length;
+    this.crateMesh.instanceMatrix.needsUpdate = true;
+    if (this.crateMesh.instanceColor) this.crateMesh.instanceColor.needsUpdate = true;
   }
 
   update(sim: RaidSim, time: number, camX: number, camZ: number): void {
@@ -234,6 +310,7 @@ export class WorldView {
     }
     const vault = sim.crates.find((c) => c.vault);
     this.vaultBeam.visible = sim.vaultOpen && !!vault && !vault.opened;
+    if (this.vaultModel) this.vaultModel.visible = !vault?.opened;
     (this.beacon.material as THREE.MeshBasicMaterial).color.set(sim.vaultOpen ? 0xffd25a : 0xff3b3b);
     this.beacon.scale.setScalar(0.8 + 0.4 * Math.abs(Math.sin(time * 2)));
 
@@ -244,6 +321,7 @@ export class WorldView {
   }
 
   dispose(): void {
+    this.unsubscribe();
     this.scene.remove(this.root, this.weather.rain, this.weather.dust);
   }
 }

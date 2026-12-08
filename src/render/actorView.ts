@@ -3,6 +3,7 @@ import { heightAt } from '../core/map';
 import { ENEMIES, type EnemyType } from '../core/enemies';
 import type { DropKind } from '../core/loot';
 import type { Enemy, Hazard, RaidSim } from '../core/sim';
+import { models } from './models';
 
 const PICKUP_COLOR: Record<DropKind, number> = {
   scrap: 0x8ea3b0, core: 0x3be3c0, relic: 0xff4fd8, ammo: 0xffe066, frag: 0xff5a3d, spike: 0x6dff8a, health: 0x6dff8a,
@@ -36,6 +37,19 @@ class EnemyFactory {
   };
 
   make(type: EnemyType): THREE.Group {
+    const inst = models.instance(type);
+    if (inst) {
+      // a Meshy model: stands on y=0 at its real height, so the pose code must not rescale it
+      const g = new THREE.Group();
+      g.userData.model = true;
+      g.add(inst);
+      const f = new THREE.Mesh(this.g.flame, this.m.flame);
+      f.name = 'flame';
+      f.visible = false;
+      f.position.y = type === 'howler' ? 1.6 : type === 'drone' ? 0.4 : 1.0;
+      g.add(f);
+      return g;
+    }
     const grp = new THREE.Group();
     const flame = new THREE.Mesh(this.g.flame, this.m.flame);
     flame.name = 'flame';
@@ -240,7 +254,7 @@ export class ActorView {
       s = 1 - k;
       y -= k * 0.8;
     }
-    const base = e.type === 'howler' ? 1.9 : 1;
+    const base = e.type === 'howler' && !v.userData.model ? 1.9 : 1;
     v.position.set(e.x, y, e.z);
     v.rotation.y = Math.PI / 2 - e.heading;
     v.scale.setScalar(Math.max(0.01, s) * base);

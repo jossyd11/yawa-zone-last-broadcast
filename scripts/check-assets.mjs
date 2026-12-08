@@ -4,6 +4,8 @@ import { join, extname } from 'node:path';
 
 const BUDGET_MB = { '.glb': 6, '.png': 2, '.jpg': 2, '.webp': 2, '.mp3': 3, '.ogg': 3, '.wav': 3 };
 const root = new URL('../src/assets', import.meta.url).pathname;
+import { existsSync } from 'node:fs';
+if (!existsSync(root)) { console.log('no src/assets folder, nothing to check'); process.exit(0); }
 let failed = false;
 
 function walk(dir) {

@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>orbit review</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0;background:#202830">
+<canvas id="c" width="1800" height="600"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1800, 600, false);
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+
+// six views: front, back, left, right, top, three-quarter
+const VIEWS = [[0, 0.15], [Math.PI, 0.15], [Math.PI / 2, 0.15], [-Math.PI / 2, 0.15], [0, 1.45], [0.8, 0.5]];
+
+window.sheet = async (url) => {
+  const gltf = await loader.loadAsync(url);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x202830);
+  // an environment map so metallic materials are not black in review
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.add(new THREE.HemisphereLight(0xdde8ff, 0x665a50, 2.2));
+  const sun = new THREE.DirectionalLight(0xfff0dd, 2.4);
+  sun.position.set(3, 6, 4);
+  scene.add(sun);
+  const obj = gltf.scene;
+  scene.add(obj);
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const centre = box.getCenter(new THREE.Vector3());
+  const r = Math.max(size.x, size.y, size.z) * 0.5;
+  let tris = 0;
+  obj.traverse((o) => { if (o.isMesh && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); });
+  obj.traverse((o) => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.01, 1000);
+  renderer.setScissorTest(true);
+  VIEWS.forEach(([az, el], i) => {
+    const vh = Math.tan((35 / 2) * Math.PI / 180);
+    const d = Math.max(r / vh, r / (vh * (300 / 600))) * 1.2;
+    cam.position.set(centre.x + Math.sin(az) * Math.cos(el) * d, centre.y + Math.sin(el) * d, centre.z + Math.cos(az) * Math.cos(el) * d);
+    cam.lookAt(centre);
+    renderer.setViewport(i * 300, 0, 300, 600);
+    renderer.setScissor(i * 300, 0, 300, 600);
+    cam.aspect = 300 / 600;
+    cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+  });
+  return { dataUrl: canvas.toDataURL('image/png'), size: [size.x, size.y, size.z], tris: Math.round(tris) };
+};
+window.ready = true;
+</script></body></html>

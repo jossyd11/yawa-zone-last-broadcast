@@ -18,7 +18,7 @@ so none of those were imported. The new game's history starts at an empty reposi
 | Environment | core/environment/*, render/light/skyEnv, render/weather | Sun position and sky/lighting profiles, rain and snow particles. |
 | Foliage | render/trees, forestConfig, grass, mergeStatic | Instanced trees, grass blades, static mesh merging. The grass shader's old region and plateau masks were removed. |
 | Terrain render | render/terrain/heightTexture, markers | Height texture upload and GLSL sampler. The old terrain mesh was not imported (it contained map regions). |
-| Loader | render/worldGlb | GLTFLoader with the meshopt decoder and a model cache. Its asset glob is replaced for this game. |
+| Loader | (render/worldGlb, replaced) | The imported GLB loader was replaced by `render/models.ts`, written for this game. |
 | Perf and quality | core/perf/frameStats, core/platform/qualityDefaults, ui/FpsMeter | Frame-time statistics and device-based default quality. |
 | Input | game/input | Keyboard and mouse. The touch code was removed and a gamepad path added in a later commit. |
 | Tooling | scripts/check-assets, scripts/asset-thumbs, tsconfig, the asset-budget hook | Asset size budget, a four-view GLB contact sheet, compiler settings. |

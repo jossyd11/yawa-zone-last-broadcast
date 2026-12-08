@@ -6,7 +6,7 @@
 - [ ] Phase 2b: private preview deploy (needs author sign-in and a yes)
 - [x] Phase 3 (first pass, 2026-12-08): raid sim, 3 enemies, 8 weapons/tools, 3 frequencies + 3 combos, upgrades, hub, summary, HUD with captions. Placeholder primitive art, no audio yet.
 - [ ] Phase 3 follow-up: human playtest and difficulty tuning (bot extracts about 1 in 4 raids), wire imported fire/water/grass visuals
-- [ ] Phase 4: Meshy models
+- [~] Phase 4: Meshy tooling done and tested on a synthetic model (2026-12-08): generate, optimize, six-angle review, budget check, lazy loader with stand-ins. Real generation waits for an API key and approval to spend credits.
 - [ ] Phase 5: ElevenLabs audio
 - [ ] Phase 6: performance
 - [ ] Phase 7: credits, tests, final preview, video, submit (with approval)

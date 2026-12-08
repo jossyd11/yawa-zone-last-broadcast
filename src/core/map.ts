@@ -17,7 +17,9 @@ export interface Box {
   hd: number;
   /** Height above the ground at its centre. */
   h: number;
-  kind: 'building' | 'tower' | 'cover';
+  kind: 'building' | 'tower' | 'cover' | 'landmark';
+  /** Which Meshy model stands here, for landmarks and the tower. */
+  model?: string;
   /** Ground height the box stands on. */
   base: number;
 }
@@ -52,6 +54,12 @@ export const RIFT_SITES: readonly RiftSite[] = [
 
 const PADS: readonly Vec2[] = [START, ...RIFT_SITES];
 
+/** Big set pieces that give each rift site a face. They block movement and bullets like buildings. */
+export const LANDMARKS = [
+  { id: 'watertower', x: -61, z: -54, hw: 3.2, hd: 3.2, h: 16 },
+  { id: 'gantry', x: 58, z: -49, hw: 5.5, hd: 1.4, h: 10 },
+] as const;
+
 /** The canal's centre line. */
 export const canalZ = (x: number): number => 16 + 9 * Math.sin(x * 0.045 + 0.6);
 
@@ -79,11 +87,13 @@ function build(): MapData {
   const boxes: Box[] = [];
   const crates: CrateSpawn[] = [];
 
-  boxes.push({ x: TOWER.x, z: TOWER.z, hw: TOWER.hw, hd: TOWER.hd, h: TOWER.h, kind: 'tower', base: heightAt(TOWER.x, TOWER.z) });
+  boxes.push({ x: TOWER.x, z: TOWER.z, hw: TOWER.hw, hd: TOWER.hd, h: TOWER.h, kind: 'tower', base: heightAt(TOWER.x, TOWER.z), model: 'tower' });
+  for (const l of LANDMARKS) boxes.push({ x: l.x, z: l.z, hw: l.hw, hd: l.hd, h: l.h, kind: 'landmark', base: heightAt(l.x, l.z), model: l.id });
 
   const clear = (x: number, z: number, r: number): boolean => {
     for (const p of PADS) if (Math.hypot(x - p.x, z - p.z) < r + 10) return false;
     if (Math.hypot(x - TOWER.x, z - TOWER.z) < r + 12) return false;
+    for (const l of LANDMARKS) if (Math.hypot(x - l.x, z - l.z) < r + 10) return false;
     return Math.abs(z - canalZ(x)) > r + 5;
   };
 

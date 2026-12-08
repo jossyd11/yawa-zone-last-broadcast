@@ -10,6 +10,7 @@ import { Screens } from '../ui/screens';
 import { Input } from './input';
 import { platform } from '../platform/og';
 import { FpsMeter } from '../ui/FpsMeter';
+import { models } from '../render/models';
 
 type State = 'hub' | 'raid' | 'summary';
 
@@ -210,7 +211,11 @@ export class Game {
       this.view.renderOrbit(this.sim ?? this.backdrop, dt);
     }
     this.input.endFrame();
-    if (this.frames === 2) void platform.ready();
+    if (this.frames === 2) {
+      void platform.ready();
+      // heavy assets load after the game is playable, one at a time
+      setTimeout(() => void models.preload(['crate', 'husk', 'drone', 'howler', 'vault', 'tower', 'watertower', 'gantry']), 1500);
+    }
   }
 
   /** If the last few seconds ran under 40 fps, drop one graphics tier. Never goes back up by itself. */
@@ -234,7 +239,7 @@ export class Game {
   }
 
   /** For automated checks. */
-  get debug(): { state: State; sim: RaidSim | null; summary: RaidSummary | null; meta: Meta } {
-    return { state: this.state, sim: this.sim, summary: this.lastSummary, meta: this.meta };
+  get debug(): { state: State; sim: RaidSim | null; summary: RaidSummary | null; meta: Meta; modelBytes: number; scene: unknown } {
+    return { state: this.state, sim: this.sim, summary: this.lastSummary, meta: this.meta, modelBytes: models.bytes, scene: this.view.scene };
   }
 }

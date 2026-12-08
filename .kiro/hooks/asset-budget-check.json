@@ -4,10 +4,10 @@
     {
       "name": "Check asset budget when an asset is added",
       "trigger": "PostFileCreate",
-      "matcher": "src/assets/",
+      "matcher": "(src/assets/|public/models/)",
       "action": {
         "type": "command",
-        "command": "node scripts/check-assets.mjs; echo 'Reminder: record the source and licence of the new asset in docs/ASSETS.md'"
+        "command": "node scripts/check-assets.mjs; node scripts/check-models.mjs; echo 'Reminder: add the asset to CREDITS.md (tool, licence, date) and its prompt to docs/generation-log.md'"
       }
     }
   ]

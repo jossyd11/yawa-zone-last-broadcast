@@ -37,6 +37,7 @@ for (const name of ['.env', '.env.local']) {
 }
 
 // 2. Jam rules and removed features. Each is a regex over text files.
+const PLATFORM_RE = /capacitor|android|netlify|vercel/i;
 const RULES = [
   [/\balert\s*\(|\bconfirm\s*\(|\bprompt\s*\(/, 'alert/confirm/prompt call (blocked by the game frame)'],
   [/(?:src|href)\s*=\s*["']https?:\/\/(?:cdn|unpkg|cdnjs|ajax|fonts\.googleapis)[^"']*/i, 'CDN reference in HTML'],
@@ -47,12 +48,14 @@ const RULES = [
   [/stripe|paypal|paddle\.com|lemonsqueezy|gumroad|buymeacoffee|ko-fi\.com|patreon\.com|payment ?request/i, 'payments / tips'],
   [/\bweb3\b|ethers|metamask|walletconnect|\bnft\b|blockchain|ipfs|dapp|solana|coinhive/i, 'crypto / Web3'],
   [/kiroween/i, 'Kiroween reference'],
-  [/capacitor|android|netlify|vercel/i, 'removed platform reference'],
+  [PLATFORM_RE, 'removed platform reference'],
   [/(?:^|[^A-Za-z])(?:fbq|gtag|hotjar|fullstory|logrocket|clarity\.ms)\s*\(/i, 'tracking / session recording'],
 ];
 // three.js legitimately contains a few of these words; allow-list by exact file name pattern + rule.
 const ALLOW = [
   { rule: /blockchain|\bnft\b|ethers|\bweb3\b/i, file: /\.map$/ },
+  // three.js's loaders sniff the user agent for Android; that is not a platform dependency
+  { rule: PLATFORM_RE, file: /^three-.*\.js$/ },
 ];
 
 // 3. Bare imports: `import "x"` / `from "x"` where x is not relative, absolute, a URL or a data URL.
@@ -72,7 +75,8 @@ function walk(dir) {
       const m = re.exec(src);
       if (m) fail(p, `${label} (matched "${m[0].slice(0, 40)}")`);
     }
-    if (['.js', '.mjs', '.html'].includes(extname(name))) {
+    // vendor chunks are already resolved by the bundler; their strings that follow the word "from" are not imports
+    if (['.js', '.mjs', '.html'].includes(extname(name)) && !/^three-.*\.js$/.test(name)) {
       for (const m of src.matchAll(BARE)) {
         const spec = m[1];
         if (/^(https?:|data:|blob:|node:)/.test(spec)) continue;

@@ -57,5 +57,6 @@ await page.waitForTimeout(600);
 await page.keyboard.press('Escape');
 await page.waitForTimeout(300);
 await page.screenshot({ path: `${out}/5-pause.png` });
-console.log(JSON.stringify({ info, after, errors: errors.slice(0, 20), external: requests.filter((u) => !u.startsWith('http://127.0.0.1')).slice(0, 10) }, null, 1));
+const modelBytes = await page.evaluate(() => window.__yz.debug.modelBytes);
+console.log(JSON.stringify({ info, modelBytes, after, errors: errors.slice(0, 20), external: requests.filter((u) => !u.startsWith('http://127.0.0.1')).slice(0, 10) }, null, 1));
 await browser.close();

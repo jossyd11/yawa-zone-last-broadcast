@@ -17,6 +17,16 @@ Desktop browser. Keyboard and mouse; gamepad optional.
 Deploying is done by the author after review. See `docs/import-report.md` for what code predates the jam,
 `CREDITS.md` for asset rights, and `docs/generation-log.md` for generation prompts.
 
+## Models
+
+- `npm run models:dry`: print every Meshy request, spend nothing
+- `npm run models:generate`: create the models (needs `MESHY_API_KEY` in `.env`, uses credits)
+- `npm run models:optimize`: meshopt-compress, cap textures at 1024 px, make LOD1, write `public/models/manifest.json`
+- `npm run models:review`: six-angle contact sheet per model in `assets_source/review/`
+- `npm run check:models`: size, compression and texture budget
+
+Models load after the game is playable. If they are missing, primitive stand-ins are drawn.
+
 ## Generation tools
 
 `tools/` holds scripts that call Meshy and ElevenLabs. They read keys from `.env` (copy `.env.example`).
