@@ -11,6 +11,7 @@ use in a browser game, or hold a licence for. Anything with unconfirmed rights i
 | Asset | Tool / source | Licence | Date made |
 | --- | --- | --- | --- |
 | favicon.svg | Written by hand (Kiro), original | Mine, MIT | 2026-12-08 |
+| public/models/husk.glb, husk_lod1.glb (Static Husk) | Meshy text-to-3D, task 01a255aa-70a3-71f6-85bf-9e9921cd29fc, prompt in docs/generation-log.md | Output owned under the author's Meshy plan terms (author to confirm the plan allows commercial use before submitting) | 2026-12-08 |
 
 Meshy models and ElevenLabs audio are added here as they are generated, with the model or generation ID in docs/generation-log.md.
 

@@ -16,6 +16,7 @@ Pipeline per model: generate, view from six angles (`npm run models:review`), `g
 
 | Date (UTC) | Asset | Task ID | Model | Credits | Prompt |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-08 12:40 | husk | 01a255aa-70a3-71f6-85bf-9e9921cd29fc | meshy-t2.5 + meshy-7 | 15 | Static Husk: a gaunt humanoid scavenger fused with dead broadcast equipment, hunched shoulders, long dangling arms wrapped in torn cable and bent antenna rods, a cracked television-glass face with a faint red glow, tattered rags, bare feet. Stylized game-ready asset, chunky readable silhouette, hand-painted look, weathered matte metal and cloth, muted slate and rust palette with teal glowing details and small orange warning lights, single object, no ground, no base, no text, no logos |
 
 ## ElevenLabs (audio)
 
