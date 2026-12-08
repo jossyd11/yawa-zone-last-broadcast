@@ -1,0 +1,16 @@
+{
+  "name": "yawa-zone-last-broadcast",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Yawa Zone: Last Broadcast. A browser extraction shooter made for OpenGame Game Jam #1.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/check-dist.mjs",
+    "preview": "vite preview",
+    "test": "vitest --run",
+    "typecheck": "tsc --noEmit",
+    "check:assets": "node scripts/check-assets.mjs"
+  }
+}
