@@ -182,7 +182,7 @@ export class Screens {
   about(back: () => void): void {
     this.mount(`
       <div class="about"><h1>ABOUT</h1>
-        <p><b>Yawa Zone: Last Broadcast</b> was made by Joseph "Jossydee" Idowu for OpenGame Game Jam #1.</p>
+        <p><b>Yawa Zone: Last Broadcast</b> was made by Joseph "Jossydee" Idowu for OpenGame Game Jam #1. Development started on 8 December 2026, after the jam opened.</p>
         <p>Built with Kiro, Claude, Meshy and ElevenLabs. three.js renders it and the OpenGame SDK connects it to the platform.</p>
         <p>Some general-purpose engine code (terrain maths, fire, camera, foliage, input) comes from an earlier project of mine. Everything in the game itself, its map, enemies, weapons and rules, was made during the jam.</p>
         <p>Full asset credits and licences are in CREDITS.md in the source repository.</p>

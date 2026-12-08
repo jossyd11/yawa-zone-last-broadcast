@@ -6,11 +6,14 @@ before the broadcast ends, bank your loot, tune the next frequency, raid again.
 
 Desktop browser. Keyboard and mouse; gamepad optional.
 
+Made for OpenGame Game Jam #1 (18 Nov to 18 Dec 2026, 11:59 pm PT) by Joseph "Jossydee" Idowu. This repository started on 8 December 2026, after the jam opened, and its history has not been rewritten. See `docs/jam-compliance.md`.
+
 ## Commands
 
 - `npm install`: install dependencies
 - `npm run dev`: local dev server
-- `npm test`: unit tests
+- `npm test`: unit tests, including the jam rule checks
+- `npm run check:jam`: dates, forbidden content, credits and manifest checks
 - `npm run build`: typecheck, bundle, then `scripts/check-dist.mjs`
 - `opengame dev . --build` and `opengame check . --build`: OpenGame preview and checks
 

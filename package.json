@@ -21,7 +21,8 @@
     "smoke": "node scripts/smoke.mjs",
     "audio:dry": "node tools/elevenlabs/generate.mjs --dry-run",
     "audio:generate": "node tools/elevenlabs/generate.mjs --yes",
-    "audio:analyze": "node tools/elevenlabs/analyze.mjs"
+    "audio:analyze": "node tools/elevenlabs/analyze.mjs",
+    "check:jam": "node scripts/check-jam.mjs"
   },
   "dependencies": {
     "@opengamehq/sdk": "^0.5.1",
