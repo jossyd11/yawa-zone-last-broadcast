@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "Yawa Zone: Last Broadcast",
+  "tagline": "Scavenge the ruins, outrun the signal, reach the rift.",
+  "description": "A rogue radio broadcast counts down over a ruined district. Raid for loot, survive three kinds of hostiles, and extract through the rift before it ends. Bank your haul, tune the next frequency (fire, flood, storm), and raid again.",
+  "genre": "auto",
+  "kind": "game",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "controls": "auto",
+  "players": "single",
+  "leaderboards": [
+    {
+      "key": "points",
+      "order": "desc",
+      "label": "Raid points",
+      "min": 0,
+      "max": 250000
+    }
+  ]
+}

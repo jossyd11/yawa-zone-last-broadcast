@@ -10,3 +10,4 @@ tools/**/out/
 tools/**/cache/
 assets_source/
 verify-shots/
+.opengame/
