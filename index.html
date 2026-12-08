@@ -10,15 +10,13 @@
   </head>
   <body>
     <canvas id="view" aria-label="Game view"></canvas>
+    <div id="vignette"></div>
+    <div id="flash" class="flash"></div>
     <div id="hud" hidden></div>
-    <div id="menu">
-      <h1>YAWA ZONE</h1>
-      <p class="sub">LAST BROADCAST</p>
-      <p class="blurb">A signal counts down over the ruined district. Scavenge, survive, and reach the rift before it ends.</p>
-      <button id="start" type="button">Start raid</button>
-      <p class="keys">WASD move &middot; Mouse aim &middot; Click fire &middot; Esc pause</p>
-    </div>
+    <div id="captions" aria-live="polite"></div>
+    <div id="screen" hidden></div>
     <div id="status" role="status" aria-live="polite"></div>
+    <noscript>Yawa Zone needs JavaScript and WebGL.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

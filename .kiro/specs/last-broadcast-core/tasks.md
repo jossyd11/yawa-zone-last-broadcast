@@ -4,7 +4,8 @@
 - [x] Phase 1: compliance (desktop only, no ads/pay/crypto, dist key check, CREDITS.md) (2026-12-08)
 - [x] Phase 2a: SDK wrapper, opengame init/dev/check pass, performance skill installed (2026-12-08)
 - [ ] Phase 2b: private preview deploy (needs author sign-in and a yes)
-- [ ] Phase 3: core loop, enemies, weapons, frequencies, upgrades, summary
+- [x] Phase 3 (first pass, 2026-12-08): raid sim, 3 enemies, 8 weapons/tools, 3 frequencies + 3 combos, upgrades, hub, summary, HUD with captions. Placeholder primitive art, no audio yet.
+- [ ] Phase 3 follow-up: human playtest and difficulty tuning (bot extracts about 1 in 4 raids), wire imported fire/water/grass visuals
 - [ ] Phase 4: Meshy models
 - [ ] Phase 5: ElevenLabs audio
 - [ ] Phase 6: performance

@@ -84,7 +84,7 @@ class Platform {
     try {
       const r = await og.leaderboard('points').submit(Math.max(0, Math.round(points)));
       if (r.ok) return { saved: true, message: 'Score sent to the leaderboard.' };
-      return { saved: false, message: 'Score not saved. Keep playing.' };
+      return { saved: false, message: 'Leaderboard unavailable here. Your best is kept on this device.' };
     } catch {
       return { saved: false, message: 'Score not saved. Keep playing.' };
     }
