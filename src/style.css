@@ -1,0 +1,15 @@
+:root { color-scheme: dark; --fg: #d9f7ef; --accent: #3be3c0; --warn: #ff6a3d; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #06090d; color: var(--fg); font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.4rem; background: radial-gradient(ellipse at center, rgba(6,9,13,0.25), rgba(6,9,13,0.8)); padding: 2rem; }
+#menu[hidden], #hud[hidden] { display: none; }
+#menu h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 5rem); letter-spacing: 0.18em; text-shadow: 0 0 24px rgba(59,227,192,0.5); }
+#menu .sub { margin: 0; font-size: clamp(1rem, 2.4vw, 1.6rem); letter-spacing: 0.5em; color: var(--accent); }
+#menu .blurb { max-width: 36rem; opacity: 0.85; }
+#menu .keys { opacity: 0.6; font-size: 0.9rem; }
+button { font: inherit; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #06090d; background: var(--accent); border: 0; border-radius: 4px; padding: 0.8rem 2rem; cursor: pointer; }
+button:hover, button:focus-visible { background: #7bf2da; outline: 2px solid #fff; outline-offset: 2px; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#status { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); font-size: 0.95rem; opacity: 0.85; text-align: center; pointer-events: none; }
+#fps-meter { position: fixed; top: 6px; right: 8px; font: 12px monospace; opacity: 0.7; pointer-events: none; }
