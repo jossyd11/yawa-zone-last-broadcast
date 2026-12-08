@@ -42,7 +42,7 @@ export interface RiftSite {
 
 export const RIFT_RADIUS = 2.8;
 export const START = { x: 0, z: 82 } as const;
-export const TOWER = { x: 0, z: -4, hw: 5, hd: 5, h: 26 } as const;
+export const TOWER = { x: 0, z: -4, hw: 8, hd: 5.5, h: 26 } as const;
 export const VAULT_POS = { x: 0, z: 3.2 } as const;
 export const PAD_HEIGHT = 3.6;
 
@@ -56,8 +56,8 @@ const PADS: readonly Vec2[] = [START, ...RIFT_SITES];
 
 /** Big set pieces that give each rift site a face. They block movement and bullets like buildings. */
 export const LANDMARKS = [
-  { id: 'watertower', x: -61, z: -54, hw: 3.2, hd: 3.2, h: 16 },
-  { id: 'gantry', x: 58, z: -49, hw: 5.5, hd: 1.4, h: 10 },
+  { id: 'watertower', x: -61, z: -54, hw: 4, hd: 4, h: 16 },
+  { id: 'gantry', x: 58, z: -49, hw: 6, hd: 3.4, h: 4.5 },
 ] as const;
 
 /** The canal's centre line. */

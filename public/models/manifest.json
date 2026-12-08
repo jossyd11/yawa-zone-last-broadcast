@@ -3,5 +3,40 @@
     "height": 1.9,
     "kind": "enemy",
     "lod1": true
+  },
+  "drone": {
+    "height": 1.1,
+    "kind": "enemy",
+    "lod1": true
+  },
+  "howler": {
+    "height": 3.6,
+    "kind": "enemy",
+    "lod1": true
+  },
+  "tower": {
+    "height": 32,
+    "kind": "landmark",
+    "lod1": true
+  },
+  "watertower": {
+    "height": 16,
+    "kind": "landmark",
+    "lod1": true
+  },
+  "gantry": {
+    "height": 4.5,
+    "kind": "landmark",
+    "lod1": true
+  },
+  "crate": {
+    "height": 0.9,
+    "kind": "prop",
+    "lod1": true
+  },
+  "vault": {
+    "height": 1.4,
+    "kind": "prop",
+    "lod1": true
   }
 }

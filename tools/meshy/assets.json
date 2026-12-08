@@ -35,7 +35,7 @@
     {
       "id": "tower",
       "kind": "landmark",
-      "height": 40,
+      "height": 32,
       "polycount": 12000,
       "lod1Ratio": 0.3,
       "prompt": "A tall ruined radio broadcast tower, lattice steel mast with several satellite dishes and sagging antenna arrays, a concrete transmitter building at the base, a red beacon light at the top, rust and collapsed sections"
@@ -51,7 +51,7 @@
     {
       "id": "gantry",
       "kind": "landmark",
-      "height": 10,
+      "height": 4.5,
       "polycount": 6000,
       "lod1Ratio": 0.3,
       "prompt": "A railway signal gantry bridge, wide steel truss spanning over tracks, several broken signal lights and a dead display board, cables hanging down, corroded and tilted slightly"
@@ -67,7 +67,7 @@
     {
       "id": "vault",
       "kind": "prop",
-      "height": 1.6,
+      "height": 1.4,
       "polycount": 3000,
       "lod1Ratio": 0.4,
       "prompt": "A heavy armoured vault safe, thick dark steel casing with golden seams and a round combination wheel, glowing gold lines, rivets and scorch marks"
