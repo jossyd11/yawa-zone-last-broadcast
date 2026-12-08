@@ -1,0 +1,62 @@
+{
+  "voice": {
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "voice_name": "George (ElevenLabs premade)",
+    "model_id": "eleven_multilingual_v2",
+    "output_format": "mp3_44100_64",
+    "settings": { "stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "speed": 1.05, "use_speaker_boost": true },
+    "effects": { "filter_preset_id": "old_radio" },
+    "note": "Host lines come from src/core/cues.json so the captions and the voice say the same words."
+  },
+  "sfx": {
+    "output_format": "mp3_44100_64",
+    "items": [
+      { "id": "shot_rattler", "text": "single sharp pistol shot, dry and tight, close microphone, no reverb, sci-fi wasteland", "seconds": 0.8, "takes": 2 },
+      { "id": "shot_chatter", "text": "one round from a submachine gun, snappy mid-heavy crack, close microphone, no reverb", "seconds": 0.5, "takes": 2 },
+      { "id": "shot_hushpipe", "text": "heavy pump shotgun blast followed by a pump-action chunk, big low thump", "seconds": 1.5, "takes": 1 },
+      { "id": "shot_longwave", "text": "high-powered rifle shot, sharp crack with a ringing tail", "seconds": 1.5, "takes": 1 },
+      { "id": "arc", "text": "short electric arc zap, crackling chain lightning, bright and thin", "seconds": 0.6, "takes": 2 },
+      { "id": "flare_launch", "text": "flare gun pop with a rising hiss", "seconds": 1.2, "takes": 1 },
+      { "id": "frag_throw", "text": "grenade pin pull and a short throw whoosh", "seconds": 0.8, "takes": 1 },
+      { "id": "explode_frag", "text": "grenade explosion, punchy boom with debris, short tail", "seconds": 2, "takes": 1 },
+      { "id": "explode_strike", "text": "close lightning strike, sharp crack then rolling thunder", "seconds": 3, "takes": 1 },
+      { "id": "ember", "text": "burning ember impact, fire whoosh ignition", "seconds": 1.5, "takes": 1 },
+      { "id": "vent", "text": "burst of scalding steam from a pipe, loud hiss", "seconds": 1.2, "takes": 1 },
+      { "id": "hit", "text": "bullet hitting a rubbery creature, short wet thud", "seconds": 0.5, "takes": 3 },
+      { "id": "kill", "text": "creature dying with a short electronic static glitch and a thud", "seconds": 0.9, "takes": 2 },
+      { "id": "howl", "text": "monstrous loudspeaker howl, distorted horn roar, low and menacing, rising in pitch", "seconds": 2.5, "takes": 1 },
+      { "id": "drone_telegraph", "text": "short rising electronic charge-up beep, a warning", "seconds": 0.5, "takes": 1 },
+      { "id": "drone_bolt", "text": "sci-fi energy bolt shot, quick zap", "seconds": 0.5, "takes": 2 },
+      { "id": "pickup", "text": "small bright metal pickup chime, short", "seconds": 0.5, "takes": 2 },
+      { "id": "pickup_relic", "text": "rich shimmering relic collect chime, magical", "seconds": 1.2, "takes": 1 },
+      { "id": "crate_search", "text": "scraping metal latch on a heavy crate being searched", "seconds": 0.8, "takes": 1 },
+      { "id": "crate_open", "text": "metal crate lid thunk open with loot clattering", "seconds": 0.9, "takes": 1 },
+      { "id": "reload", "text": "gun magazine reload, mechanical click and slide", "seconds": 1, "takes": 1 },
+      { "id": "dry_click", "text": "empty gun trigger click", "seconds": 0.5, "takes": 1 },
+      { "id": "hurt", "text": "short grunt of pain and a body thud, male", "seconds": 0.6, "takes": 2 },
+      { "id": "spike", "text": "medical injector hiss and a soft beep", "seconds": 0.8, "takes": 1 },
+      { "id": "rift_open", "text": "dimensional rift opening, deep swell with crackling energy", "seconds": 3, "takes": 1 },
+      { "id": "channel", "text": "rising energy charge hum building tension", "seconds": 2.5, "takes": 1 },
+      { "id": "extract_done", "text": "triumphant whoosh and teleport energy burst", "seconds": 2, "takes": 1 },
+      { "id": "death", "text": "low heartbeat fading into a static dropout, signal lost", "seconds": 2.5, "takes": 1 },
+      { "id": "ui_click", "text": "soft digital interface click", "seconds": 0.5, "takes": 1 },
+      { "id": "ui_buy", "text": "short metallic digital purchase chime", "seconds": 0.8, "takes": 1 }
+    ]
+  },
+  "ambient": {
+    "output_format": "mp3_44100_64",
+    "items": [
+      { "id": "amb_base", "text": "desolate wind over a ruined city, distant metal creaks, low steady drone", "seconds": 20, "loop": true },
+      { "id": "amb_storm", "text": "heavy rain falling with distant rolling thunder", "seconds": 20, "loop": true },
+      { "id": "amb_fire", "text": "large crackling fire, steady burning", "seconds": 15, "loop": true },
+      { "id": "amb_flood", "text": "water lapping and flowing through flooded streets", "seconds": 15, "loop": true },
+      { "id": "rift_hum", "text": "steady otherworldly energy hum, resonant", "seconds": 8, "loop": true }
+    ]
+  },
+  "music": {
+    "output_format": "mp3_44100_64",
+    "items": [
+      { "id": "score", "prompt": "dark tense ambient electronic score for a survival shooter, slow pulsing sub bass, sparse arpeggios, faint radio static and morse-code beeps, minimal, instrumental, no vocals, seamless loop", "ms": 75000 }
+    ]
+  }
+}

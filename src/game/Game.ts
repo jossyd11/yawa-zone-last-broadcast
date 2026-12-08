@@ -11,6 +11,8 @@ import { Input } from './input';
 import { platform } from '../platform/og';
 import { FpsMeter } from '../ui/FpsMeter';
 import { models } from '../render/models';
+import { audio } from '../audio/bus';
+import { playEvents, updateBeds } from '../audio/events';
 
 type State = 'hub' | 'raid' | 'summary';
 
@@ -45,7 +47,10 @@ export class Game {
     this.hud = new Hud(document.getElementById('hud') as HTMLElement, document.getElementById('captions') as HTMLElement, document.getElementById('flash') as HTMLElement, document.getElementById('vignette') as HTMLElement);
     this.status = document.getElementById('status') as HTMLElement;
     try { this.muted = localStorage.getItem('yz.mute') === '1'; } catch { /* ignore */ }
-    platform.onMute((m) => { this.muted = m || this.muted; });
+    const unlock = (): void => { audio.unlock(); audio.setMuted(this.muted); };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    platform.onMute((m) => { this.muted = m || this.muted; audio.setMuted(this.muted); });
     platform.onPause((p) => { if (p && this.state === 'raid') this.setPaused(true); });
     window.addEventListener('blur', () => { if (this.state === 'raid') this.setPaused(true); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.state === 'raid') this.setPaused(true); });
@@ -98,6 +103,7 @@ export class Game {
     this.view.bind(this.sim);
     this.screens.clear();
     this.hud.show(true);
+    void audio.preload(['shot_rattler', 'hit', 'kill', 'hurt', 'pickup', 'reload', 'intro', 'scavenge']);
     this.state = 'raid';
     this.paused = false;
     this.endT = -1;
@@ -112,11 +118,12 @@ export class Game {
     if (on === this.paused) return;
     this.paused = on;
     this.input.reset();
-    if (!on) { this.screens.clear(); return; }
+    if (!on) { this.screens.clear(); audio.resume(); return; }
+    audio.suspend();
     this.screens.pause({ quality: this.quality, muted: this.muted }, {
       resume: () => this.setPaused(false),
       quality: () => { this.autoQuality = false; this.setQuality(nextLowerQuality(this.quality) === this.quality ? 'high' : nextLowerQuality(this.quality)); this.setPaused(false); this.setPaused(true); },
-      mute: () => { this.muted = !this.muted; try { localStorage.setItem('yz.mute', this.muted ? '1' : '0'); } catch { /* ignore */ } this.setPaused(false); this.setPaused(true); },
+      mute: () => { this.muted = !this.muted; audio.setMuted(this.muted); try { localStorage.setItem('yz.mute', this.muted ? '1' : '0'); } catch { /* ignore */ } this.setPaused(false); this.setPaused(true); },
       abandon: () => { this.paused = false; this.screens.clear(); if (this.sim) this.sim.player.hp = 0; },
     });
   }
@@ -193,6 +200,8 @@ export class Game {
         sim.step(dt, sim.ended ? NO_INPUT : this.gather(sim));
         const events = sim.drainEvents();
         this.view.handle(events, sim);
+        playEvents(events, sim);
+        updateBeds(sim);
         for (const e of events) {
           if (e.t === 'cue') this.hud.cue(e.cue);
           else if (e.t === 'end') this.endT = END_DELAY;
@@ -214,6 +223,7 @@ export class Game {
     if (this.frames === 2) {
       void platform.ready();
       // heavy assets load after the game is playable, one at a time
+      setTimeout(() => void audio.preload(['crate_open', 'crate_search', 'shot_chatter', 'drone_bolt', 'drone_telegraph', 'amb_base']), 2500);
       setTimeout(() => void models.preload(['crate', 'husk', 'drone', 'howler', 'vault', 'tower', 'watertower', 'gantry']), 1500);
     }
   }
@@ -239,7 +249,7 @@ export class Game {
   }
 
   /** For automated checks. */
-  get debug(): { state: State; sim: RaidSim | null; summary: RaidSummary | null; meta: Meta; modelBytes: number; scene: unknown } {
-    return { state: this.state, sim: this.sim, summary: this.lastSummary, meta: this.meta, modelBytes: models.bytes, scene: this.view.scene };
+  get debug(): { state: State; sim: RaidSim | null; summary: RaidSummary | null; meta: Meta; modelBytes: number; audioBytes: number; scene: unknown } {
+    return { state: this.state, sim: this.sim, summary: this.lastSummary, meta: this.meta, modelBytes: models.bytes, audioBytes: audio.bytes, scene: this.view.scene };
   }
 }

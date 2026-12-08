@@ -1,0 +1,106 @@
+{
+  "intro": [
+    "info",
+    "Last Broadcast is live. Six minutes on the clock. Scavenge, survive, and find the rift."
+  ],
+  "freq_fire": [
+    "intel",
+    "Tuned to Ember. The ground will burn."
+  ],
+  "freq_flood": [
+    "intel",
+    "Tuned to Tide. The water is coming up."
+  ],
+  "freq_storm": [
+    "intel",
+    "Tuned to Surge. The sky is listening."
+  ],
+  "scavenge": [
+    "info",
+    "Crates hold signal cores. The canal stashes pay best, while the canal lasts."
+  ],
+  "ember_warn": [
+    "warn",
+    "Embers incoming. Watch the ground."
+  ],
+  "surge_warn": [
+    "warn",
+    "Surge in ten seconds. Drones will go dark. Keep moving."
+  ],
+  "surge_now": [
+    "warn",
+    "Surge!"
+  ],
+  "flood_rise": [
+    "warn",
+    "Water rising. Higher ground is dry ground."
+  ],
+  "vents_warn": [
+    "warn",
+    "Steam vents in the shallows. Stay out of the water."
+  ],
+  "drones_warn": [
+    "warn",
+    "Relay drones overhead. Take them out first."
+  ],
+  "howler_warn": [
+    "warn",
+    "Howler signature on the scanner. Eight seconds."
+  ],
+  "vault_open": [
+    "intel",
+    "The tower vault is open. Relics inside. Something is guarding it."
+  ],
+  "t_60": [
+    "warn",
+    "One minute left on the broadcast."
+  ],
+  "t_30": [
+    "warn",
+    "Thirty seconds. The rift is closing."
+  ],
+  "t_10": [
+    "warn",
+    "Ten seconds. Move."
+  ],
+  "extract_break": [
+    "warn",
+    "Extraction broken. Get back in the light."
+  ],
+  "end_extracted": [
+    "end",
+    "Signal clear. You made it out."
+  ],
+  "end_dead": [
+    "end",
+    "Signal lost."
+  ],
+  "end_timeout": [
+    "end",
+    "Broadcast over. The rift is gone."
+  ],
+  "rift_hint_water-tower": [
+    "intel",
+    "A rift is forming near the Water Tower, north-west, past the canal."
+  ],
+  "rift_open_water-tower": [
+    "extract",
+    "Rift open at the Water Tower. Stand in the light for two and a half seconds to extract."
+  ],
+  "rift_hint_rail-cut": [
+    "intel",
+    "A rift is forming near the Rail Cut, north-east, beyond the rail yard."
+  ],
+  "rift_open_rail-cut": [
+    "extract",
+    "Rift open at the Rail Cut. Stand in the light for two and a half seconds to extract."
+  ],
+  "rift_hint_mast-yard": [
+    "intel",
+    "A rift is forming near the Mast Yard, due north, behind the broadcast tower."
+  ],
+  "rift_open_mast-yard": [
+    "extract",
+    "Rift open at the Mast Yard. Stand in the light for two and a half seconds to extract."
+  ]
+}
