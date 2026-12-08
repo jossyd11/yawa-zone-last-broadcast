@@ -21,8 +21,8 @@ export interface EnemyDef {
 }
 
 export const ENEMIES: Record<EnemyType, EnemyDef> = {
-  husk: { id: 'husk', name: 'Static Husk', hp: 40, speed: 3.6, radius: 0.55, flying: false, damage: 10, attackEvery: 0.9, points: 10, cost: 1 },
-  drone: { id: 'drone', name: 'Relay Drone', hp: 22, speed: 5.2, radius: 0.5, flying: true, damage: 8, attackEvery: 2, points: 25, cost: 3 },
+  husk: { id: 'husk', name: 'Static Husk', hp: 40, speed: 3.3, radius: 0.55, flying: false, damage: 8, attackEvery: 0.9, points: 10, cost: 1 },
+  drone: { id: 'drone', name: 'Relay Drone', hp: 22, speed: 5.2, radius: 0.5, flying: true, damage: 6, attackEvery: 2, points: 25, cost: 3 },
   howler: { id: 'howler', name: 'Howler', hp: 220, speed: 2.3, radius: 1.1, flying: false, damage: 28, attackEvery: 1.6, points: 120, cost: 14 },
 };
 

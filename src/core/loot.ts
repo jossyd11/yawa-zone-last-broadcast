@@ -62,7 +62,8 @@ export function rollEnemyDrop(type: 'husk' | 'drone' | 'howler', rng: Rng): Drop
   const out: Drop[] = [];
   if (type === 'husk') {
     if (rng.chance(0.3)) out.push({ kind: 'scrap', amount: 1 });
-    if (rng.chance(0.06)) out.push({ kind: 'ammo', amount: 1 });
+    if (rng.chance(0.07)) out.push({ kind: 'ammo', amount: 1 });
+    if (rng.chance(0.12)) out.push({ kind: 'health', amount: 1 });
   } else if (type === 'drone') {
     out.push({ kind: 'scrap', amount: 2 });
     if (rng.chance(0.25)) out.push({ kind: 'core', amount: 1 });

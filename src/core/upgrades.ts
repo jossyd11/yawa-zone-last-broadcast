@@ -16,7 +16,7 @@ export interface UpgradeDef {
 }
 
 export const UPGRADES: UpgradeDef[] = [
-  { id: 'vitality', name: 'Vitality', blurb: '+20 max health per level.', costs: [60, 120, 220], group: 'body' },
+  { id: 'vitality', name: 'Vitality', blurb: '+20 max health per level (base 120).', costs: [60, 120, 220], group: 'body' },
   { id: 'hands', name: 'Quick Hands', blurb: 'Reload 15% faster per level.', costs: [70, 150], group: 'body' },
   { id: 'insurance', name: 'Insurance', blurb: 'Keep 25% (then 50%) of carried loot if you die. Not if the rift closes.', costs: [90, 200], group: 'body' },
   { id: 'haul', name: 'Haul Bonus', blurb: '+10% salvage banked per level.', costs: [100, 220], group: 'body' },
@@ -61,13 +61,13 @@ export const BASE_HINT_LEAD = 20;
 
 export function statsFor(lv: Levels): Stats {
   return {
-    maxHp: 100 + 20 * levelOf(lv, 'vitality'),
+    maxHp: 120 + 20 * levelOf(lv, 'vitality'),
     reloadMul: Math.pow(0.85, levelOf(lv, 'hands')),
     keepOnDeath: [0, 0.25, 0.5][levelOf(lv, 'insurance')] ?? 0.5,
     haulMul: 1 + 0.1 * levelOf(lv, 'haul'),
     hintLead: BASE_HINT_LEAD + 60 * levelOf(lv, 'ear'),
     startFrags: 2 + 2 * levelOf(lv, 'frags'),
-    startSpikes: 1 + levelOf(lv, 'spikes'),
+    startSpikes: 2 + levelOf(lv, 'spikes'),
     frequencySlots: levelOf(lv, 'tuner') > 0 ? 2 : 1,
     guns: GUN_IDS.filter((g) => g === 'rattler' || levelOf(lv, `gun_${g}` as UpgradeId) > 0),
   };

@@ -28,7 +28,7 @@ describe('meta save', () => {
     let m = { ...newMeta(), salvage: 100 };
     const r = buyUpgrade(m, 'vitality');
     expect(r.ok).toBe(true);
-    if (r.ok) { m = r.meta; expect(m.salvage).toBe(40); expect(statsFor(m.upgrades).maxHp).toBe(120); }
+    if (r.ok) { m = r.meta; expect(m.salvage).toBe(40); expect(statsFor(m.upgrades).maxHp).toBe(140); }
     const poor = buyUpgrade(m, 'vitality');
     expect(poor).toEqual({ ok: false, reason: 'poor' });
     const maxed = buyUpgrade({ ...m, salvage: 9999, upgrades: { ear: 1 } }, 'ear');
