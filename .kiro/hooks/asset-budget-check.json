@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check asset budget when an asset is added",
+      "trigger": "PostFileCreate",
+      "matcher": "src/assets/",
+      "action": {
+        "type": "command",
+        "command": "node scripts/check-assets.mjs; echo 'Reminder: record the source and licence of the new asset in docs/ASSETS.md'"
+      }
+    }
+  ]
+}
